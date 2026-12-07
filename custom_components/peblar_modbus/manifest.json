@@ -1,0 +1,12 @@
+{
+  "domain": "peblar_modbus",
+  "name": "Peblar Modbus",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://developer.peblar.com/modbus-api",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://developer.peblar.com/modbus-api",
+  "requirements": ["pymodbus>=3.9.2"],
+  "version": "1.0.0"
+}

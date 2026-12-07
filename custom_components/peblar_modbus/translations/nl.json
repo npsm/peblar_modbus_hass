@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Peblar Modbus TCP",
+        "description": "Maak verbinding met de lokale Modbus TCP API van je Peblar lader (zet deze aan in de webinterface van de lader onder geavanceerde instellingen).",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "unit_id": "Modbus unit ID",
+          "scan_interval": "Polling interval (seconden)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbinding mislukt",
+      "invalid_modbus_api": "Niet-ondersteunde Modbus API versie op deze lader (Modbus API 1.x vereist).",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Apparaat is al geconfigureerd"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "serial_number": { "name": "Serienummer" },
+      "product_number": { "name": "Productnummer" },
+      "firmware": { "name": "Firmware" },
+      "hardware_version": { "name": "Hardware versie" },
+      "phase_count": { "name": "Aantal fasen" },
+      "connector_count": { "name": "Aantal connectors" },
+      "wlan_signal_strength": { "name": "Wi-Fi signaalsterkte" },
+      "cell_signal_strength": { "name": "Mobiel signaalsterkte" },
+      "uptime": { "name": "Uptime" },
+      "api_version": { "name": "Modbus API versie" },
+      "energy_total": { "name": "Totaal energie" },
+      "session_energy": { "name": "Sessie-energie" },
+      "power_total": { "name": "Vermogen" },
+      "power_l1": { "name": "Vermogen L1" },
+      "power_l2": { "name": "Vermogen L2" },
+      "power_l3": { "name": "Vermogen L3" },
+      "voltage_l1": { "name": "Spanning L1" },
+      "voltage_l2": { "name": "Spanning L2" },
+      "voltage_l3": { "name": "Spanning L3" },
+      "current_l1": { "name": "Stroom L1" },
+      "current_l2": { "name": "Stroom L2" },
+      "current_l3": { "name": "Stroom L3" },
+      "current_limit_actual": { "name": "Huidige stroomlimiet" },
+      "current_limit_source": { "name": "Bron stroomlimiet" },
+      "cp_state": { "name": "CP-status" },
+      "warning_1": { "name": "Waarschuwing 1" },
+      "warning_2": { "name": "Waarschuwing 2" },
+      "warning_3": { "name": "Waarschuwing 3" },
+      "warning_4": { "name": "Waarschuwing 4" },
+      "warning_5": { "name": "Waarschuwing 5" },
+      "error_1": { "name": "Fout 1" },
+      "error_2": { "name": "Fout 2" },
+      "error_3": { "name": "Fout 3" },
+      "error_4": { "name": "Fout 4" },
+      "error_5": { "name": "Fout 5" }
+    },
+    "binary_sensor": {
+      "lock_state": { "name": "Stekkervergrendeling" },
+      "warnings_active": { "name": "Waarschuwingen actief" },
+      "errors_active": { "name": "Fouten actief" }
+    },
+    "number": {
+      "modbus_current_limit": { "name": "Laadstroomlimiet" }
+    },
+    "switch": {
+      "charging_enabled": { "name": "Laden ingeschakeld" },
+      "force_1_phase": { "name": "Forceer 1-fase laden" }
+    }
+  }
+}

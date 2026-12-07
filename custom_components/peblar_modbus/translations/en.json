@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Peblar Modbus TCP",
+        "description": "Connect to the local Modbus TCP API of your Peblar charger (enable it in the charger's web interface under advanced settings).",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Modbus unit ID",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_modbus_api": "Unsupported Modbus API version on this charger (Modbus API 1.x required).",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "serial_number": { "name": "Serial number" },
+      "product_number": { "name": "Product number" },
+      "firmware": { "name": "Firmware" },
+      "hardware_version": { "name": "Hardware version" },
+      "phase_count": { "name": "Phase count" },
+      "connector_count": { "name": "Connector count" },
+      "wlan_signal_strength": { "name": "Wi-Fi signal strength" },
+      "cell_signal_strength": { "name": "Cellular signal strength" },
+      "uptime": { "name": "Uptime" },
+      "api_version": { "name": "Modbus API version" },
+      "energy_total": { "name": "Lifetime energy" },
+      "session_energy": { "name": "Session energy" },
+      "power_total": { "name": "Power" },
+      "power_l1": { "name": "Power L1" },
+      "power_l2": { "name": "Power L2" },
+      "power_l3": { "name": "Power L3" },
+      "voltage_l1": { "name": "Voltage L1" },
+      "voltage_l2": { "name": "Voltage L2" },
+      "voltage_l3": { "name": "Voltage L3" },
+      "current_l1": { "name": "Current L1" },
+      "current_l2": { "name": "Current L2" },
+      "current_l3": { "name": "Current L3" },
+      "current_limit_actual": { "name": "Actual current limit" },
+      "current_limit_source": { "name": "Current limit source" },
+      "cp_state": { "name": "CP state" },
+      "warning_1": { "name": "Warning 1" },
+      "warning_2": { "name": "Warning 2" },
+      "warning_3": { "name": "Warning 3" },
+      "warning_4": { "name": "Warning 4" },
+      "warning_5": { "name": "Warning 5" },
+      "error_1": { "name": "Error 1" },
+      "error_2": { "name": "Error 2" },
+      "error_3": { "name": "Error 3" },
+      "error_4": { "name": "Error 4" },
+      "error_5": { "name": "Error 5" }
+    },
+    "binary_sensor": {
+      "lock_state": { "name": "Socket lock" },
+      "warnings_active": { "name": "Warnings active" },
+      "errors_active": { "name": "Errors active" }
+    },
+    "number": {
+      "modbus_current_limit": { "name": "Charge current limit" }
+    },
+    "switch": {
+      "charging_enabled": { "name": "Charging enabled" },
+      "force_1_phase": { "name": "Force 1-phase charging" }
+    }
+  }
+}
