@@ -87,7 +87,7 @@ async def async_setup_entry(
     independent_relay = bool(system.get("independent_relay"))
 
     entities: list[SwitchEntity] = []
-    for connector in range(1, coordinator.connector_count + 1):
+    for connector in coordinator.connectors:
         entities.append(PeblarChargingSwitch(coordinator, connector))
         if independent_relay and phase_count > 1:
             entities.append(PeblarForce1PhaseSwitch(coordinator, connector))

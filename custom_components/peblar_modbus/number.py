@@ -50,5 +50,5 @@ async def async_setup_entry(
     coordinator: PeblarCoordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
     async_add_entities(
         PeblarCurrentLimitNumber(coordinator, connector)
-        for connector in range(1, coordinator.connector_count + 1)
+        for connector in coordinator.connectors
     )

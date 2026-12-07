@@ -51,7 +51,7 @@ class PeblarModbusClient:
     async def read_safe(self, register: Register, connector: int = 0) -> Any:
         try:
             return await self.read(register, connector)
-        except (ModbusException, ConnectionException, OSError):
+        except (ModbusException, ConnectionError, OSError):
             return None
 
     async def write(self, register: Register, value: Any, connector: int = 0) -> None:

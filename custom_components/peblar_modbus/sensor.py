@@ -295,7 +295,7 @@ async def async_setup_entry(
     entities: list[PeblarSensor] = [
         PeblarSensor(coordinator, description) for description in SYSTEM_SENSORS
     ]
-    for connector in range(1, coordinator.connector_count + 1):
+    for connector in coordinator.connectors:
         entities.extend(
             PeblarSensor(coordinator, description, connector)
             for description in CONNECTOR_SENSORS

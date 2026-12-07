@@ -23,12 +23,26 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.async_add_executor_job(client.close)
         raise ConfigEntryNotReady(f"Cannot connect to {entry.data['host']}")
 
-    connector_count = await client.read_safe(SYSTEM_REGISTERS["connector_count"])
-    if connector_count not in (1, 2):
-        connector_count = 1
+    api_major = await client.read_safe(SYSTEM_REGISTERS["api_version_major"])
+    api_minor = await client.read_safe(SYSTEM_REGISTERS["api_version_minor"])
+    if api_major != 1:
+        await hass.async_add_executor_job(client.close)
+        raise ConfigEntryNotReady(
+            f"Unsupported Peblar Modbus API version {api_major}.{api_minor}"
+        )
+
+    if api_minor == 0:
+        connectors = [0]
+    else:
+        connector_count = await client.read_safe(SYSTEM_REGISTERS["connector_count"])
+        connectors = (
+            list(range(1, connector_count + 1))
+            if connector_count in (1, 2)
+            else [1]
+        )
 
     coordinator = PeblarCoordinator(
-        hass, client, entry.data["scan_interval"], connector_count
+        hass, client, entry.data["scan_interval"], connectors
     )
     await coordinator.async_config_entry_first_refresh()
 
