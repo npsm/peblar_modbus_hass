@@ -9,7 +9,6 @@ from homeassistant.components.sensor import (
     SensorEntity,
     SensorEntityDescription,
     SensorStateClass,
-    UnitOfSignalStrength,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
@@ -20,6 +19,8 @@ from homeassistant.const import (
     UnitOfPower,
     UnitOfTime,
 )
+
+SIGNAL_STRENGTH_DBM = "dBm"
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -83,7 +84,7 @@ SYSTEM_SENSORS: tuple[PeblarSensorDescription, ...] = (
         translation_key="wlan_signal_strength",
         device_class=SensorDeviceClass.SIGNAL_STRENGTH,
         state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=UnitOfSignalStrength.DECIBELS_MILLIWATT,
+        native_unit_of_measurement=SIGNAL_STRENGTH_DBM,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
     PeblarSensorDescription(
@@ -91,7 +92,7 @@ SYSTEM_SENSORS: tuple[PeblarSensorDescription, ...] = (
         translation_key="cell_signal_strength",
         device_class=SensorDeviceClass.SIGNAL_STRENGTH,
         state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=UnitOfSignalStrength.DECIBELS_MILLIWATT,
+        native_unit_of_measurement=SIGNAL_STRENGTH_DBM,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
     PeblarSensorDescription(
